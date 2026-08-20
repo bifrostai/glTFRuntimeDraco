@@ -25,6 +25,10 @@
 		{
 			"Name": "glTFRuntime",
 			"Enabled": true
+		},
+		{
+			"Name": "Interchange",
+			"Enabled": true
 		}
 	]
 }

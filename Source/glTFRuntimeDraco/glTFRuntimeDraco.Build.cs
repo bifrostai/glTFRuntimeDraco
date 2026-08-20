@@ -36,7 +36,8 @@ public class glTFRuntimeDraco : ModuleRules
             {
                 "CoreUObject",
                 "Engine",
-                "glTFRuntime"
+                "glTFRuntime",
+                "Draco"
 				// ... add private dependencies that you statically link with here ...	
 			}
             );
@@ -49,34 +50,5 @@ public class glTFRuntimeDraco : ModuleRules
 			}
             );
 
-        string ThirdPartyDirectory = System.IO.Path.Combine(ModuleDirectory, "..", "ThirdParty");
-
-        if (Target.Platform == UnrealTargetPlatform.Win64)
-        {
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "draco_win64.lib"));
-        }
-
-        if (Target.Platform == UnrealTargetPlatform.Linux)
-        {
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "libdraco_linux_x64.a"));
-        }
-
-        if (Target.Platform == UnrealTargetPlatform.Android)
-        {
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "libdraco_android_arm64.a"));
-        }
-
-        if (Target.Platform == UnrealTargetPlatform.IOS)
-        {
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "libdraco_ios_arm64.a"));
-        }
-
-        if (Target.Platform == UnrealTargetPlatform.Mac)
-        {
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "libdraco_mac_x64.a"));
-            PublicAdditionalLibraries.Add(System.IO.Path.Combine(ThirdPartyDirectory, "draco", "libdraco_mac_arm64.a"));
-        }
-
-        PrivateIncludePaths.Add(ThirdPartyDirectory);
     }
 }
